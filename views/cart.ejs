@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Səbət</title>
+</head>
+<body>
+    <h1>Sənin Səbətin</h1>
+    <a href="/products">Məhsullara qayıt</a>
+    <ul>
+        <% products.forEach(product => { %>
+            <li>
+                <%= product.productName %> - $<%= product.price %> x <%= product.Cart.quantity %>
+                <form action="/cart/remove/<%= product.productId %>" method="POST">
+                    <button type="submit">Sil</button>
+                </form>
+            </li>
+        <% }) %>
+    </ul>
+
+    <form action="/order/checkout" method="POST">
+        <button type="submit">Checkout</button>
+    </form>
+</body>
+</html>

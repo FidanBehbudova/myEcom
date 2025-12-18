@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product List</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>Məhsullar</h1>
+    <a href="/cart">Səbət</a> | 
+    <% if(user && user.isAdmin){ %>
+        <a href="/products/create">Admin Panel</a>
+    <% } %>
+    <ul>
+        <% products.forEach(product => { %>
+            <li>
+                <img src="<%= product.img %>" width="100">
+                <strong><%= product.productName %></strong> - $<%= product.price %>
+                <p><%= product.description %></p>
+                <form action="/cart/add/<%= product.productId %>" method="POST">
+                    <button type="submit">Səbətə əlavə et</button>
+                </form>
+            </li>
+        <% }) %>
+    </ul>
+</body>
+</html>
